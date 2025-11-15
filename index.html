@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DK QUIZ - Master Any Topic</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">Q</div>
+                <span>DK QUIZ</span>
+            </div>
+            <nav>
+                <button id="header-login-btn" class="nav-button">Login</button>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="app-container">
+        <div id="user-header" class="hidden">
+            <div>
+                <button id="home-btn"><-</button>
+                <span id="user-greeting"></span>
+            </div>
+            <button id="logout-btn">Logout</button>
+        </div>
+        
+        <div id="landing-view" class="view">
+            <main class="hero">
+                <div class="container hero-container">
+                    <div class="hero-text">
+                        <div class="tagline">✨ Transform Learning into Fun</div>
+                        <h1>Master Any Topic with Interactive Quizzes</h1>
+                        <p>Engage, learn, and track your progress with our intelligent quiz platform. Perfect for students, educators, and lifelong learners.</p>
+                        <div class="cta-buttons">
+                            <button id="get-started-btn" class="btn btn-primary">Get Started Free <span>&rarr;</span></button>
+                        </div>
+                        <div class="stats">
+                            <div class="stat-item"><strong>10K+</strong><span>Active Users</span></div>
+                            <div class="stat-item"><strong>50K+</strong><span>Quizzes Created</span></div>
+                            <div class="stat-item"><strong>98%</strong><span>Satisfaction</span></div>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://images.pexels.com/photos/4144144/pexels-photo-4144144.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="A student studying in a classroom">
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <div id="auth-view" class="view hidden">
+            <div class="auth-card">
+                <button id="back-to-landing-btn" class="back-btn">&larr;</button>
+                <div id="login-form" class="form-box">
+                    <h2 class="form-title">Welcome Back</h2>
+                    <input type="text" id="login-username" placeholder="Username" autocomplete="off">
+                    <input type="password" id="login-password" placeholder="Password">
+                    <button id="login-btn">Login</button>
+                    <p class="toggle-link">Don't have an account? <span id="show-signup-link">Sign Up</span></p>
+                </div>
+                <div id="signup-form" class="form-box hidden">
+                    <h2 class="form-title">Create an Account</h2>
+                    <input type="text" id="signup-username" placeholder="Username" autocomplete="off">
+                    <input type="password" id="signup-password" placeholder="Password">
+                    <button id="signup-btn">Sign Up</button>
+                    <p class="toggle-link">Already have an account? <span id="show-login-link">Login</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div id="category-view" class="view hidden">
+            <div class="view-header">
+                <h2>Let's Get Started</h2>
+                <p>Choose a category to begin your quiz.</p>
+            </div>
+            <div id="category-list"></div>
+        </div>
+    
+        <div id="quiz-view" class="view hidden">
+            <div class="quiz-header">
+                <span id="question-counter"></span>
+                <span id="quiz-category-title"></span>
+            </div>
+            <h2 id="question-text"></h2>
+            <div id="options-container"></div>
+            <div class="quiz-actions">
+                <button id="prev-question-btn" class="hidden">Previous</button>
+                <button id="next-question-btn" class="hidden">Next Question</button>
+            </div>
+        </div>
+
+        <div id="results-view" class="view hidden">
+            <div class="results-header">
+                <div class="results-icon">🏆</div>
+                <h2 id="results-title">Excellent!</h2>
+                <p id="results-subtitle">Great job on this quiz!</p>
+            </div>
+            <div class="results-card">
+                <div class="results-summary-circle">
+                    <svg class="progress-ring" width="160" height="160">
+                       <circle class="progress-ring__background" stroke-width="12" fill="transparent" r="70" cx="80" cy="80"/>
+                       <circle class="progress-ring__circle" stroke-width="12" fill="transparent" r="70" cx="80" cy="80"/>
+                    </svg>
+                    <span id="results-percentage">80%</span>
+                </div>
+                <div class="results-summary-details">
+                    <p class="details-label">Your Score</p>
+                    <p class="details-score"><span id="final-score"></span> / <span id="total-questions"></span></p>
+                    
+                    <!-- FIX: Added this block to display the time spent. This was missing, causing a JS error. -->
+                    <div class="details-time">
+                        <p class="details-label">Time Taken</p>
+                        <p class="details-score" id="time-spent">00:00</p>
+                    </div>
+                    
+                    <div class="details-boxes">
+                        <div class="details-box correct-box">
+                            <p><span>✔</span> Correct</p>
+                            <strong id="correct-answers"></strong>
+                        </div>
+                        <div class="details-box incorrect-box">
+                            <p><span>✖</span> Incorrect</p>
+                            <strong id="incorrect-answers"></strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="results-actions">
+                <button id="view-leaderboard-btn">View Leaderboard</button>
+                <button id="play-again-btn">Play Another Quiz</button>
+            </div>
+        </div>
+
+        <div id="leaderboard-view" class="view hidden">
+            <h2 id="leaderboard-title">Leaderboard</h2>
+            <table id="leaderboard-table">
+                <thead><tr><th>Rank</th><th>Username</th><th>Score</th></tr></thead>
+                <tbody></tbody>
+            </table>
+            <button id="back-to-categories-btn">Back to Categories</button>
+        </div>
+    </div>
+    <div id="toast"></div>
+    <script src="script.js"></script>
+</body>
+</html>
